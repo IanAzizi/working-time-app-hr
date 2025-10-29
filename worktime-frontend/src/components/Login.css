@@ -1,0 +1,160 @@
+@font-face {
+    font-family: Iransans;
+    src: url(IRANSANS.TTF);
+}
+*{
+    font-family: iransans;
+}
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* پس‌زمینه تیره و مینیمال */
+    background: #12121e; 
+    overflow: hidden;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    direction: rtl;
+    position: relative;
+    color: #fff;
+}
+
+/*
+=====================================================
+  2. ANIMATED GLOW ELEMENTS (The Attraction)
+=====================================================
+*/
+.bg-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(180px); /* جلوه درخشش و تاری زیاد */
+    opacity: 0.6;
+    z-index: 1;
+}
+
+.glow-1 {
+    background: #6a5acd; /* بنفش ملایم */
+    top: -10%;
+    left: 5%;
+    animation: moveGlow 15s infinite alternate ease-in-out;
+}
+
+.glow-2 {
+    background: #ff69b4; /* صورتی درخشان */
+    bottom: -15%;
+    right: 15%;
+    animation: moveGlow 18s infinite alternate-reverse ease-in-out;
+}
+
+/* تعریف انیمیشن حرکت */
+@keyframes moveGlow {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+    100% {
+        transform: translate(-20px, 30px) scale(0.95);
+    }
+}
+
+/*
+=====================================================
+  3. GLASSMORPHISM CARD STYLES
+=====================================================
+*/
+.login-card {
+    position: relative;
+    z-index: 10;
+    /* افکت شیشه ای */
+    background: rgba(255, 255, 255, 0.1); 
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px); /* افزایش تاری برای جلوه بهتر */
+    padding: 60px 40px; /* فضای داخلی بیشتر */
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    width: 380px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* جلوه Hover برای برجسته شدن کارت */
+.login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(106, 90, 205, 0.4);
+}
+
+.card-title {
+    margin-bottom: 40px;
+    font-size: 34px;
+    font-weight: 900;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+/*
+=====================================================
+  4. INPUT & BUTTON STYLES
+=====================================================
+*/
+.login-input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.15); /* پس زمینه ورودی شیشه ای */
+    color: #fff;
+    font-size: 16px;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* جلوه Focus جذاب */
+.login-input:focus {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 0 2px #fff, 0 0 10px #6a5acd; /* مرز سفید و درخشش بنفش */
+}
+
+.login-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.login-button {
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    border: none;
+    background: #6a5acd; /* بنفش اصلی */
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(106, 90, 205, 0.6);
+}
+
+.login-button:hover {
+    background: #836fff; /* رنگ روشن‌تر در هاور */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(106, 90, 205, 0.8);
+}
+
+.error-message {
+    color: #ffc107; /* زرد طلایی برای خطا */
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    /* انیمیشن لرزش ساده برای خطا */
+    animation: shake 0.5s;
+}
+
+/* انیمیشن لرزش */
+@keyframes shake {
+    0%, 100% {transform: translateX(0);}
+    20%, 60% {transform: translateX(-5px);}
+    40%, 80% {transform: translateX(5px);}
+}
